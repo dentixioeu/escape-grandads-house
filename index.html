@@ -31,7 +31,8 @@ h1{font:400 clamp(38px,11vw,68px)/.95 "Lilita One",Impact,sans-serif;margin:0;te
 </style></head><body>
 <section id="menu"><div><h1 id="h">Escape Grandad's House</h1></div><div><p id="intro">Sneak round the house and switch on all 10 lights and plugs. Then turn off Grandad's TV and escape on his motorbike.</p><p id="how"></p><div class="row"><button id="play">Play</button><button id="vr" hidden>Enter VR</button></div><button id="clip">Add TV clip</button><input id="file" type="file" accept="video/*" hidden></div></section>
 <div id="hud" hidden><div id="eye"></div><div id="top"><div id="job" role="status"></div><button id="lb" aria-expanded="false">List</button></div><ul id="list" hidden></ul><div id="msg" role="status"></div><div id="stick"><div id="nub"></div></div><button id="use" hidden></button><button id="duck" aria-pressed="false">Duck</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>addEventListener('error',e=>{const h=document.getElementById('how');if(h&&!window.__g)h.textContent=/WebGL/i.test(e.message||'')?'This browser cannot show 3D graphics. Try another browser or device.':'The game did not load properly. Check your connection and refresh. ('+(e.message||'a file is missing')+')'},true)</script>
+<script src="three.min.js"></script>
 <script src="voices.js"></script>
 <script src="people.js"></script>
 <script src="house.js"></script>
