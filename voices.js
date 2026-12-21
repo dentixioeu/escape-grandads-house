@@ -2,154 +2,170 @@
 const VOICES={
 "Take one for your grandad, love!": [
 0.1,
-2.288
+2.287
 ],
 "They're still warm, mind!": [
-2.628,
-1.443
+2.627,
+1.442
 ],
 "Ooh, cheeky!": [
-4.311,
-0.869
+4.309,
+0.877
 ],
 "Who touched that?": [
-5.42,
+5.426,
 1.048
 ],
 "Lights cost money, you know!": [
-6.708,
-1.525
+6.713,
+1.532
 ],
 "I heard a click!": [
-8.473,
-1.088
+8.485,
+1.087
 ],
 "It's like Blackpool lights in here!": [
-9.802,
-1.783
+9.813,
+1.785
 ],
 "I'm not made of money!": [
-11.825,
-1.37
+11.838,
+1.371
+],
+"Who is in my bedroom?": [
+13.449,
+1.343
+],
+"What is going on up there?": [
+15.032,
+1.272
 ],
 "WHO TURNED OFF MY TELLY?!": [
-13.435,
-1.204
+16.544,
+1.201
 ],
-"OI! Come here, you!": [
-14.879,
-1.015
-],
-"I can see you, you little monkey!": [
-16.134,
-1.774
-],
-"Got you now!": [
-18.148,
-0.832
-],
-"Right! You're for it now!": [
-19.22,
-1.245
+"These stairs will be the end of me!": [
+17.985,
+1.876
 ],
 "Ooh, my knees!": [
-20.705,
-0.951
+20.101,
+0.954
+],
+"OI! Come here, you!": [
+21.295,
+1.031
+],
+"I can see you, you little monkey!": [
+22.566,
+1.782
+],
+"Got you now!": [
+24.588,
+0.825
+],
+"Right! You're for it now!": [
+25.653,
+1.256
 ],
 "Hang on, my back!": [
-21.896,
-1.195
+27.149,
+1.197
 ],
 "I'm too old for this!": [
-23.331,
-1.243
+28.586,
+1.242
 ],
 "I need a cup of tea!": [
-24.814,
+30.068,
 1.6
 ],
 "Where has he gone?": [
-26.653,
-1.012
+31.907,
+1.018
 ],
 "Must be the cat.": [
-27.905,
-0.981
+33.166,
+1.06
 ],
 "Now what did I come in here for?": [
-29.126,
-1.77
+34.465,
+1.771
 ],
 "Have you tried turning it off and on?": [
-31.136,
-2.03
+36.476,
+2.028
 ],
 "Which button is it?!": [
-33.406,
-1.157
+38.744,
+1.155
 ],
 "It was just getting good!": [
-34.803,
-1.488
+40.139,
+1.489
 ],
 "There's nobody here!": [
-36.531,
-1.232
+41.868,
+1.234
 ],
 "Must be that ghost again.": [
-38.003,
+43.342,
 1.544
 ],
 "I must be hearing things.": [
-39.787,
-1.491
+45.126,
+1.496
 ],
 "Ooh, a biscuit! You're forgiven.": [
-41.518,
-1.648
+46.861,
+1.659
 ],
 "Did Grandma make this? Lovely!": [
-43.406,
-2.09
+48.76,
+2.107
 ],
 "GOTCHA! Tickle time!": [
-45.736,
-1.254
+51.108,
+1.249
 ],
 "GOTCHA! Now do the washing up!": [
-47.231,
-1.583
+52.597,
+1.582
 ],
 "GOTCHA! Off to bed!": [
-49.053,
-1.269
+54.418,
+1.27
 ],
 "GOTCHA! Pull my finger!": [
-50.562,
-1.25
+55.928,
+1.246
 ],
 "NOT MY MOTORBIKE!": [
-52.052,
-0.978
+57.414,
+0.975
+],
+"I heard a creak!": [
+58.629,
+1.176
 ],
 "Hello love! Biscuit?": [
-53.27,
+60.045,
 1.385
 ],
 "I haven't seen you. Wink wink!": [
-54.895,
-2.266
+61.669,
+2.26
 ],
 "Your grandad is on the warpath!": [
-57.4,
-1.848
+64.169,
+1.849
 ],
 "Mind my clean floor!": [
-59.489,
-1.313
+66.258,
+1.312
 ],
 "BRING IT BACK WITH A FULL TANK!": [
-61.041,
-1.442
+67.81,
+1.439
 ]
 };
