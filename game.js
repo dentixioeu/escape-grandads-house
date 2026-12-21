@@ -105,7 +105,7 @@ flood(-1,6.5);for(let i=0;i<free.length;i++)if(dist[i]<0)free[i]=0;
 
 /* ---------- game state ---------- */
 const G={st:'menu',t:0,n:0,bis:0,caught:0,tv:true},head=V(),PT=[[2.6,6.4],[4.6,6.2],[2.5,8.9],[2.6,4.5],[2.2,2],[4.6,1],[6.6,3.1],[1.9,-1],[4.2,-1.7],[-1.1,4],[1.6,5.3],[-1,8.5]];
-let yaw=0,pit=0,duck=false,stick=[0,0],keys={},msgT=0,near=null,reachT=0,reachP=null,snap=false;
+let yaw=0,pit=0,duck=false,stick=[0,0],keys={},msgT=0,near=null,reachT=0,reachP=null,turnV=0;const TURN=2.1; /* top turning speed, radians a second */
 const msg=(t,bad,s=3.4)=>{$('msg').textContent=t;$('msg').className='on'+(bad?' bad':'');msgT=s;vmsg.write(t,bad?'#d3202f':'#ffc53d',bad?'#ffffff':'#1d1230',42)};
 function hud(){const left=10-G.n,j=G.st==='ride'?'Go go go!':left?`Switched on ${G.n} of 10`:G.tv?'Now turn off the TV':'Run to the motorbike!';$('job').textContent=j+(G.bis?`  ·  Biscuits ${G.bis}`:'');$('list').innerHTML=items.map(i=>`<li class="${i.on?'d':''}">${i.name}</li>`).join('');const rest=items.filter(i=>!i.on).map(i=>i.name);wrist.write([j,...rest.slice(0,5),...(rest.length>5?[`and ${rest.length-5} more`]:[])],'#1d1230ee','#fff3d9',40,true)}
 function set(it,v){it.on=v;it.ap(v);it.h.on=!v&&G.st==='play';G.n=items.filter(i=>i.on).length}
@@ -163,7 +163,8 @@ function player(dt){
   if(G.st!=='play')return;const hy=rig.rotation.y+headYaw();
   for(const c of ctl){const gp=c.src&&c.src.gamepad;if(!gp)continue;const ax=gp.axes.length>3?gp.axes[2]:gp.axes[0]||0,ay=gp.axes.length>3?gp.axes[3]:gp.axes[1]||0;
    if(c.src.handedness==='left'){if(Math.hypot(ax,ay)>.15){const s=Math.sin(hy),k=Math.cos(hy),v=1.75*dt;move((ax*k+ay*s)*v,(-ax*s+ay*k)*v)}}
-   else if(Math.abs(ax)>.65){if(!snap){snap=true;const a=-Math.sign(ax)*Math.PI/6,o=V(rig.position.x-head.x,0,rig.position.z-head.z).applyAxisAngle(V(0,1,0),a);rig.rotation.y+=a;rig.position.x=head.x+o.x;rig.position.z=head.z+o.z}}else if(Math.abs(ax)<.3)snap=false;
+   else{ /* smooth turning: a light push turns slowly, a full push turns faster, easing in and out */
+    const p=Math.abs(ax)<.15?0:Math.sign(ax)*(Math.abs(ax)-.15)/.85;turnV+=(-p*Math.abs(p)**.4*TURN-turnV)*Math.min(1,dt*12);if(Math.abs(turnV)>.004){const a=turnV*dt,o=V(rig.position.x-head.x,0,rig.position.z-head.z).applyAxisAngle(V(0,1,0),a);rig.rotation.y+=a;rig.position.x=head.x+o.x;rig.position.z=head.z+o.z}}
    const n=nearHot(c.hand,.13);if(n&&n!==hBike&&c.last!==n){n.fn();if(gp.hapticActuators&&gp.hapticActuators[0])gp.hapticActuators[0].pulse(.7,60)}c.last=n}
   return}
  const k=c=>keys[c]?1:0;if(G.st==='play'){let x=stick[0]+k('KeyD')-k('KeyA'),z=stick[1]+k('KeyS')+k('ArrowDown')-k('KeyW')-k('ArrowUp');yaw+=(k('ArrowLeft')-k('ArrowRight'))*dt*2;const m=Math.hypot(x,z);if(m>1){x/=m;z/=m}const v=(duck?1.1:2.05)*dt,s=Math.sin(yaw),c=Math.cos(yaw);if(m>.05)move((x*c+z*s)*v,(-x*s+z*c)*v);if(m>.05&&!calm)G.bob=(G.bob||0)+dt*m*8}
